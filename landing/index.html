@@ -1175,8 +1175,8 @@ v.addEventListener('ended',()=>{ev('film_end',{sound:!v.muted});if(v.muted)retur
 </section>
 </div></main>
 <script>
-// PREVIEW: SEND and TRACK stay false until Sandy says go. ENDPOINT = the live page's Apps Script URL (same Monday pipeline).
-const CFG={SEND:false,TRACK:false,ENDPOINT:'',THANKS:'/thank-you.html'},PRIV='https://build.medicoconstruction.com/privacy.html';
+// LIVE (Sandy, 4 Dec 12:51Z): sends to the live page's Apps Script (same Sheet and Monday pipeline).
+const CFG={SEND:true,TRACK:true,ENDPOINT:'https://script.google.com/macros/s/AKfycbx1g_WrKHgaOzbo_6C-hdKMbKo81CJuiCEla1V_m6XKL_YZjwhYQIjCXXA0zledpht5Jw/exec',THANKS:'/thank-you.html'},PRIV='https://build.medicoconstruction.com/privacy.html';
 const track=(e,d={})=>{(window.medicoEvents=window.medicoEvents||[]).push([e,d]);if(!CFG.TRACK)return;(window.dataLayer=window.dataLayer||[]).push({event:e,...d});if(window.fbq)fbq('trackCustom',e,d)};
 const $$=(s,r=document)=>[...r.querySelectorAll(s)],T0=Date.now();
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
