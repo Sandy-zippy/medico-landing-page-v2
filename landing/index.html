@@ -573,26 +573,6 @@ body .pg-sticky.on{opacity:1;transform:none}
 @media(min-width:960px){
 
 /* ---- 01 hero: copy left, the film right, all above the fold ---- */
-.x1{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr repeat(7,auto) 1fr;column-gap:80px;min-height:min(calc(100svh - 24px),860px);padding:84px 0 36px}
-.x1-card{display:contents}
-.x1-mast,.x1-card>h1,.x1-card>p,.x1-card>.btn,.x1-note,.x1-q,.x1-proof{grid-column:1}
-.x1-mast{grid-row:2;position:relative;top:auto;left:auto;display:flex;align-items:center;gap:24px;width:auto;margin:0;text-align:left;justify-items:start}
-.x1-mast::before{left:55%;top:-90px;width:600px;height:340px}
-.x1-logo{width:236px;max-width:none}
-.x1-brand{gap:6px;padding-left:24px;border-left:1px solid rgba(255,255,255,.22)}
-.x1-brand b{font-size:24px;line-height:28px}
-.x1-brand span{font-size:15px;line-height:21px}
-.x1-brand::after{display:none}
-.s1-film{grid-column:2;grid-row:1/-1;align-self:center;height:min(620px,calc(100svh - 160px));aspect-ratio:4/5;border-radius:12px;box-shadow:0 50px 90px -50px rgba(2,14,30,.9),0 0 0 1px rgba(255,255,255,.08)}
-.x1 h1{grid-row:3;margin:40px 0 0;max-width:660px;font:600 58px/1.02 var(--display);letter-spacing:-.028em}
-.x1-card>p{grid-row:4;margin:22px 0 0!important;max-width:540px;font:400 19px/28px var(--text)!important;color:rgba(255,255,255,.8)}
-.x1-card>.btn{grid-row:5;display:inline-flex;width:auto;justify-self:start;margin-top:32px}
-.x1-note{grid-row:6;margin-top:12px;text-align:left;font-size:14px;line-height:20px}
-.x1-q{grid-row:7;width:100%;max-width:640px;margin:36px 0 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);gap:28px;text-align:left}
-.x1-q li{justify-items:start;align-content:start;gap:6px}
-.x1-q q{font-size:14px;line-height:20px}
-.x1-q span.n{font-size:11px}
-.x1-proof{grid-row:8;margin-top:22px;text-align:left;font-size:13px}
 
 /* ---- 02 the 100+ wall ---- */
 .xw-text{max-width:500px}
@@ -726,26 +706,13 @@ body .pg-sticky.on{opacity:1;transform:none}
 }
 
 @media(min-width:960px) and (max-width:1279px){
- .x1{column-gap:56px}
- .s1-film{height:min(540px,calc(100svh - 160px))}
- .x1-mast{display:grid;gap:14px}
- .x1-brand{padding-left:0;border-left:0}
- .x1 h1{font-size:52px}
  .x9{grid-template-columns:minmax(0,1fr) 520px;column-gap:56px}
  .x9-grid{width:520px}
  .x5-steps{gap:20px}
 }
-@media(min-width:1600px){
- .x1 h1{font-size:64px}
- .s1-film{height:min(680px,calc(100svh - 170px))}
-}
 @media(min-width:960px){:root{--bar-g:var(--dg)}}
 /* 960 to 1100: the same desktop layout, scaled down */
 @media(min-width:960px) and (max-width:1099.98px){
- .x1{column-gap:44px}
- .x1 h1{font-size:46px}
- .s1-film{height:min(480px,calc(100svh - 150px))}
- .x1-q{gap:18px}
  .h2,.h2m,.band .h2{font-size:48px}
  .x4-live .x4-pin{column-gap:44px}
  .x4-live .x4-stage{height:min(calc(100svh - 150px),620px)}
@@ -772,21 +739,6 @@ body .pg-sticky.on{opacity:1;transform:none}
 .x8>.cta,.x9>.cta{display:none}
 
 /* ---- hero, stacked: masthead, the film, then the words and the button ---- */
-.x1{display:flex;flex-direction:column;align-items:center;padding-top:76px;text-align:center}
-.x1-card{display:contents}
-.x1-mast{width:auto;max-width:560px;margin:0 0 24px;gap:10px}
-.x1-logo{width:260px;max-width:none}
-.x1-brand b{font-size:26px;line-height:30px}
-.x1-brand span{font-size:16px;line-height:22px}
-.s1-film{width:auto;height:min(52svh,600px);max-width:100%;aspect-ratio:4/5;border-radius:12px;box-shadow:0 40px 80px -46px rgba(2,14,30,.9),0 0 0 1px rgba(255,255,255,.08)}
-.x1 h1{margin:26px auto 0;max-width:640px;font:600 44px/1.05 var(--display);letter-spacing:-.025em}
-.x1-card>p{margin:16px auto 0!important;max-width:520px;font:400 18px/26px var(--text)!important;color:rgba(255,255,255,.8)}
-.x1-card>.btn{display:inline-flex;width:auto;margin-top:28px}
-.x1-note{margin-top:10px;font-size:13px;line-height:19px}
-.x1-q{width:100%;max-width:680px;margin-top:32px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);gap:22px}
-.x1-q q{font-size:14px;line-height:20px}
-.x1-q span.n{font-size:10.5px}
-.x1-proof{margin-top:20px;font-size:12.5px}
 
 /* ---- the 100+ wall: 8 across ---- */
 .xw-tiles{grid-template-columns:repeat(8,minmax(0,1fr))}
@@ -898,33 +850,7 @@ body .pg-sticky.on{opacity:1;transform:none}
 }
 
 /* from 700: the hero splits into words left, film right, so the button is above the fold in a 700-960px frame */
-@media(min-width:700px) and (max-width:959.98px){
-.x1{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr repeat(7,auto) 1fr;column-gap:40px;align-items:start;min-height:min(calc(100svh - 24px),820px);padding:80px 0 32px;text-align:left}
-.x1-mast,.x1-card>h1,.x1-card>p,.x1-card>.btn,.x1-note,.x1-q,.x1-proof{grid-column:1}
-.x1-mast{grid-row:2;margin:0;justify-items:start;text-align:left}
-.x1-mast::before{left:40%}
-.x1-logo{width:clamp(210px,27vw,250px)}
-.x1-brand b{font-size:24px;line-height:28px}
-.x1-brand span{font-size:15px;line-height:21px}
-.x1-brand::after{margin:10px 0 0}
-.s1-film{grid-column:2;grid-row:1/-1;align-self:center;height:auto;width:clamp(280px,40vw,384px)}
-.x1 h1{grid-row:3;margin:26px 0 0;font-size:clamp(32px,4.2vw,38px);line-height:1.05}
-.x1-card>p{grid-row:4;margin:14px 0 0!important;font-size:17px!important;line-height:25px!important}
-.x1-card>.btn{grid-row:5;justify-self:start;margin-top:24px}
-.x1-note{grid-row:6;text-align:left}
-.x1-q{grid-row:7;margin-top:26px;padding-top:18px;gap:16px;text-align:left}
-.x1-q li{justify-items:start;align-content:start}
-.x1-q q{font-size:13px;line-height:18px}
-.x1-proof{grid-row:8;text-align:left}
-
-}
 /* 700 to 819: the quotes and proof run under both columns */
-@media(min-width:700px) and (max-width:819.98px){
-.x1{grid-template-rows:1fr repeat(5,auto) 1fr auto auto;column-gap:32px;min-height:0;padding-top:92px}
-.s1-film{grid-row:1/8;width:clamp(280px,43vw,384px)}
-.x1-q{grid-column:1/-1;grid-row:8}
-.x1-proof{grid-column:1/-1;grid-row:9}
-}
 @media(min-width:820px) and (max-width:959.98px){
 .x4-live .x4-pin{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;align-content:center;column-gap:36px;padding:76px 0 32px}
 .x4-live .x4-stage{height:min(calc(100svh - 130px),600px);max-height:none;margin:0}
@@ -940,10 +866,165 @@ body .pg-sticky.on{opacity:1;transform:none}
 
 /* tall phones (about 900px and taller) see the drawn-then-built button and the team's at once: drop the first */
 @media(max-width:599.98px) and (min-height:900px){.x8>.cta{display:none}}
+/* ===== v27 hero, every size: one logo alone at the top, one brand line, an all-white headline, one clean proof block ===== */
+.x1-mast{gap:16px;margin:0 auto 24px}
+.x1-logo{width:200px;max-width:70%}
+.x1-brand{display:block;max-width:340px;font:400 14px/20px var(--text);color:rgba(255,255,255,.86);text-wrap:balance}
+.x1-brand b{display:inline;font:600 14px/20px var(--text);letter-spacing:0;color:#fff}
+.x1-brand::after{display:none}
+.x1 h1{color:#fff}
+.x1 h1 .w{color:#B9DEFA}
+.x1-card>p{text-wrap:balance}
+/* the film: "Tap for sound" and the burned-in captions only, never a second play icon */
+.s1-chip{text-transform:none;letter-spacing:.01em;font-size:12px}
+.s1-film.is-idle .s1-play{justify-content:flex-start}
+.s1-film.is-idle .s1-big{display:none}
+.s1-film.is-idle .s1-chip{display:inline-flex}
+/* proof: gold stars + "5-star reviews on Google", one full quote, then the facts */
+.x1-proof{margin:24px auto 0;display:grid;justify-items:center;gap:12px;max-width:370px;text-align:center;font:inherit;letter-spacing:0;text-transform:none;color:inherit}
+.x1-g{display:inline-flex;align-items:center;gap:10px;min-height:32px;color:#fff;text-decoration:none;font:600 15px/20px var(--text)}
+.x1-g .stars{display:inline-flex;gap:2px;color:#F2B705}
+.x1-g:hover span,.x1-g:focus-visible span{text-decoration:underline;text-underline-offset:3px}
+.x1-g:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:4px}
+.x1-quote{margin:0}
+.x1-quote blockquote{margin:0;font:400 15px/22px var(--text);color:rgba(255,255,255,.92);text-wrap:balance}
+.x1-quote figcaption{margin-top:6px;font:500 13px/18px var(--text);color:rgba(255,255,255,.8)}
+.x1-facts{font:500 13px/18px var(--text);letter-spacing:.01em;color:rgba(255,255,255,.8)}
+
+/* ---- tablet: the same order as the phone, roomier ---- */
+@media(min-width:600px) and (max-width:959.98px){
+.x1{display:flex;flex-direction:column;align-items:center;padding:48px 0 0;text-align:center}
+.x1-card{display:contents}
+.x1-mast{width:auto;max-width:560px;margin:0 0 32px;gap:16px}
+.x1-logo{width:180px;max-width:none}
+.x1-brand,.x1-brand b{max-width:520px;font-size:16px;line-height:24px}
+.s1-film{width:auto;height:min(46svh,560px);max-width:100%;aspect-ratio:4/5;border-radius:12px;box-shadow:0 40px 80px -46px rgba(2,14,30,.9),0 0 0 1px rgba(255,255,255,.08)}
+.x1 h1{margin:32px auto 0;max-width:640px;font:600 44px/1.05 var(--display);letter-spacing:-.025em}
+.x1-card>p{margin:16px auto 0!important;max-width:520px;font:400 18px/26px var(--text)!important;color:rgba(255,255,255,.82)}
+.x1-card>.btn{display:inline-flex;width:auto;margin-top:32px}
+.x1-note{margin-top:16px;font-size:13px;line-height:18px}
+.x1-proof{margin-top:48px;max-width:560px}
+}
+
+/* ---- desktop, and landscape tablets from 820: words left, film right; the film's top meets the logo's top,
+        the proof's last line meets the film's bottom ---- */
+@media(min-width:960px),(min-width:820px) and (orientation:landscape){
+:root{--fh:min(640px,calc(100svh - 128px),50vw)}
+.x1{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto;column-gap:clamp(48px,5.5vw,80px);align-items:start;min-height:0;
+ padding:max(48px,calc((min(100svh,900px) - var(--fh)) / 2)) 0;text-align:left}
+.x1-card{display:contents}
+.x1-mast,.x1-card>h1,.x1-card>p,.x1-card>.btn,.x1-note,.x1-proof{grid-column:1}
+.x1-mast{grid-row:1;position:relative;top:auto;left:auto;display:grid;justify-items:start;gap:16px;width:auto;max-width:none;margin:0;text-align:left}
+.x1-mast::before{left:50%;top:-110px;width:520px;height:340px}
+.x1-logo{width:clamp(200px,17vw,240px);max-width:none}
+.x1-brand,.x1-brand b{max-width:560px;font-size:17px;line-height:24px}
+.s1-film{grid-column:2;grid-row:1/-1;align-self:start;width:auto;height:var(--fh);aspect-ratio:4/5;border-radius:12px;box-shadow:0 50px 90px -50px rgba(2,14,30,.9),0 0 0 1px rgba(255,255,255,.08)}
+.x1 h1{grid-row:2;margin:32px 0 0;max-width:640px;font:600 clamp(42px,4.3vw,60px)/1.03 var(--display);letter-spacing:-.028em}
+.x1-card>p{grid-row:3;margin:16px 0 0!important;max-width:540px;font:400 18px/27px var(--text)!important;color:rgba(255,255,255,.82)}
+.x1-card>.btn{grid-row:4;display:inline-flex;width:auto;justify-self:start;margin-top:32px}
+.x1-note{grid-row:5;margin-top:16px;text-align:left;font-size:14px;line-height:20px}
+.x1-proof{grid-row:7;margin:32px 0 0;justify-items:start;max-width:600px;text-align:left}
+}
+@media(min-width:820px) and (max-width:959.98px) and (orientation:landscape){
+:root{--fh:min(560px,calc(100svh - 112px),56vw)}
+.x1{column-gap:40px}
+.x1-logo{width:180px}
+.x1-brand,.x1-brand b{font-size:15px;line-height:22px}
+.x1 h1{margin-top:24px;font-size:34px}
+.x1-card>p{font-size:16px!important;line-height:24px!important}
+.x1-card>.btn{margin-top:24px}
+.x1-proof{margin-top:24px}
+.x1-quote{display:none}
+}
+@media(min-width:960px) and (max-width:1179.98px){
+/* the narrower desktop column: the quote would push the proof below the film, so the stars and facts carry it */
+:root{--fh:min(600px,calc(100svh - 128px),52vw)}
+.x1-quote{display:none}
+.x1-brand,.x1-brand b{font-size:16px;line-height:23px}
+.x1 h1{margin-top:28px;font-size:40px}
+.x1-card>p{font-size:17px!important;line-height:25px!important}
+}
+
+/* sweep: on short phones (360x740) the button fell 28px below the fold; the film gives up a little height there */
+@media(max-width:599.98px) and (max-height:779.98px){
+.s1-film{width:auto;height:min(368px,calc(100svh - 420px));min-height:300px;aspect-ratio:4/5;margin-inline:auto}
+}
+/* ===== v27 fixes: one label style, sentence case, reviews without numbers, rhythm ===== */
+
+/* T5: one style for every secondary label, site-wide (no letter-spaced caps) */
+.lab,.x8-l,.x9-end,.x7-stack .nm,.x3-track figcaption,.x4-tag,.xq-hi em,.x10-list summary .n{font:500 13px/18px var(--text);letter-spacing:.01em;text-transform:none}
+.x8-chip{font:600 12px/16px var(--text);letter-spacing:.01em;text-transform:none;padding:3px 8px}
+.x9-end{color:rgba(255,255,255,.86)}
+.pg-menu button{text-transform:none;letter-spacing:0;font-size:15px}
+
+/* T1: what you get, a readable list */
+.x7-list li{font:400 17px/25px var(--text);letter-spacing:0;text-transform:none;color:rgba(255,255,255,.92);padding:12px 0}
+.x7-list li::before{font-weight:600}
+
+/* T2: questions in sentence case */
+.x10-list summary{font:600 15px/21px var(--text);letter-spacing:0;text-transform:none;color:#fff;align-items:baseline}
+.x10-list summary .n{color:rgba(255,255,255,.72);font-variant-numeric:tabular-nums}
+
+/* T4: the form's answers, labels and steps in sentence case, like the unit check */
+#book .opt,#book .opts.many .opt,#book .opts:not(.many) .opt{font:500 15px/1.3 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none}
+#book label{font:600 14px/1.3 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none}
+#book .meta,#book .step:has(>.opts:not(.many))::before{font:500 13px/1.3 Inter,system-ui,sans-serif;letter-spacing:.01em;text-transform:none}
+#book .back{font:500 13px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;text-transform:none}
+
+/* the 100+ wall: the chip reads "5-star reviews on Google", the names are a calm list, the digits stay in frame */
+.x2-g{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:6px;font:600 14px/18px var(--text);color:#fff}
+.x2-g .stars{display:inline-flex;gap:2px;color:#F2B705}
+.x2-g:hover span{text-decoration:underline;text-underline-offset:3px}
+.x2-names li{font:500 13px/18px var(--text);letter-spacing:0;text-transform:none;opacity:1;color:rgba(255,255,255,.9)}
+.xw-text .x2-names li{font-size:13px;line-height:18px}
+.xw-big{font-size:min(40vw,190px,30svh)}
+@media(min-width:760px){
+ .xw-big{font-size:min(22vw,280px,40svh)}
+ .xw-text .x2-names{display:grid;grid-template-columns:repeat(2,max-content);gap:6px 28px}
+ .xw-text .x2-names li{font-size:14px;line-height:20px}
+}
+
+/* reviews: big gold stars, "5-star reviews on Google", a quiet link; the same stars on every card */
+.x6-link{flex-direction:column;gap:6px;padding:16px 24px;font:600 16px/22px var(--text);color:#0B2238}
+.x6-link .stars{color:#F2A900;gap:3px}
+.x6-link a{font:500 14px/20px var(--text);color:#16649F}
+.x6-card .stars{gap:2px}
+.x6-card .who b{margin:0}
+
+/* static goes-wrong (reduced motion): photo and trades side by side, no plan peeking out */
+@media(min-width:600px){
+ .x4:not(.x4-live) .x4-rplan{display:none}
+}
+@media(min-width:960px){
+ .x4:not(.x4-live) .x4-pin{grid-template-rows:auto;align-items:center}
+ .x4:not(.x4-live) .x4-stage{grid-row:1}
+}
+
+/* S4: the last question flows into the last call without a dead gap */
+.page>.x11{margin-top:-27px}
+@media(min-width:600px) and (max-width:959.98px){.page>.x11{margin-top:-48px}}
+@media(min-width:960px){.page>.x11{margin-top:-56px}}
+.x10-end{margin-top:40px}
+
+/* S5: a readable footer */
+.x11-foot{gap:16px}
+.x11-foot img{width:120px;height:auto}
+@media(min-width:600px){.x11-foot{padding-top:32px;column-gap:32px}.x11-legal{gap:24px}}
+
+/* S6: one rhythm per breakpoint: phone 75, tablet 96, desktop 120 */
+@media(min-width:600px) and (max-width:959.98px){.page{gap:96px}.band{padding-block:96px}}
+@media(min-width:960px){.page{gap:120px}.band{padding-block:120px}
+ /* the hero carries its own bottom space, so the wall follows without a dead band */
+ .page>.x2{margin-top:-120px}}
+
+/* sweep: the star reveal wiped stars in one by one, so a card could read as a 1- or 2-star review mid-scroll */
+.rv .x6-card .stars,.rv .x6-card.in .stars{clip-path:none;transition:none}
+/* sweep: on every size the drawn-then-built button sat one screen above the team's; the floating bar covers the gap */
+.x8>.cta{display:none}
 </style></head><body>
 <main class="main"><div class="page">
 <section class="x1" aria-labelledby="x1-h">
- <div class="x1-mast"><img class="x1-logo" src="img/medico-lockup-dark.png" alt="The Medico Group" width="783" height="180"><p class="x1-brand"><b>Only healthcare clinics.</b><span>Designed, permitted and built by one team.</span></p></div>
+ <div class="x1-mast"><img class="x1-logo" src="img/medico-lockup-dark.png" alt="The Medico Group" width="783" height="180"><p class="x1-brand"><b>Only healthcare clinics.</b> Designed, permitted and built by one team.</p></div>
  <div class="x1-card">
   <div class="s1-film">
    <video class="s1-v" src="vid/medico-film.mp4" poster="vid/vsl-poster.webp" width="864" height="1080" muted playsinline preload="metadata" controls aria-label="Three-minute film: what could change your clinic's cost and opening date. Captions are part of the picture."></video>
@@ -958,8 +1039,11 @@ body .pg-sticky.on{opacity:1;transform:none}
   <a class="btn" href="#book"><svg width="11" height="11" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9h11M10 4.5 14.5 9 10 13.5"/></svg>Check my unit</a>
  </div>
  <p class="x1-note">3 quick steps, then we call.</p>
- <ul class="x1-q" aria-label="From Google reviews"><li><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><q>The quality of workmanship exceeded our expectations…</q><span class="n">Mishe Optometry</span></li><li><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><q>The architects were fabulous and handled the permitting without any delays.</q><span class="n">Loretta Yuen</span></li><li><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><q>Medico did a great job on building my vet hospital</q><span class="n">Hebe Lin</span></li></ul>
- <p class="x1-proof">100+ clinics · 15+ years · 5.0 on Google, 18&nbsp;reviews</p>
+ <div class="x1-proof">
+  <a class="x1-g" href="https://www.google.com/maps/place/Medico+Construction+%26+Design+-+Clinic+Construction+Contractor/data=!4m2!3m1!1s0x5485dfc41d3657a9:0x48d62d3d7b415af5" target="_blank" rel="noopener"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><span>5-star reviews on Google</span></a>
+  <figure class="x1-quote"><blockquote>“The architects were fabulous and handled the permitting without any delays.”</blockquote><figcaption>Loretta Yuen, veterinary hospital owner</figcaption></figure>
+  <p class="x1-facts">100+ clinics · 15+ years · Only healthcare</p>
+ </div>
 <script>
 (()=>{const s=document.currentScript.closest('section'),f=s.querySelector('.s1-film'),v=f.querySelector('video'),b=f.querySelector('.s1-play'),cue=f.querySelector('.s1-cue i');
 const ev=(e,d={})=>(window.medicoEvents=window.medicoEvents||[]).push([e,d]);
@@ -986,14 +1070,14 @@ v.addEventListener('ended',()=>{ev('film_end',{sound:!v.muted});if(v.muted)retur
    <h2 class="h2" id="x2-h"><span class="xw-sr">100+ </span>clinics built</h2>
    <p class="sub">Every kind of care. Only healthcare, for 15+ years.</p>
    <ul class="x2-names" aria-label="Some of the clinics we built"><li>Harvard Place Medical</li><li>Cornerstone Pediatric</li><li>Woodland Veterinary Clinic</li><li>Meadowcure Pharmacy</li><li>NeuroFocus Physiotherapy</li><li>Restore Sports Medicine</li><li>Mishe Optometry</li><li>CüR Laser &amp; Skin</li><li>Vida Medical</li><li>Axis Primary Care</li><li>Smile Plus Dentistry</li><li>Crescent Health Clinic</li><li>Pure Integrative Pharmacy</li></ul>
-   <a class="x2-g" href="https://www.google.com/maps/place/Medico+Construction+%26+Design+-+Clinic+Construction+Contractor/data=!4m2!3m1!1s0x5485dfc41d3657a9:0x48d62d3d7b415af5" target="_blank" rel="noopener"><b>5.0</b><span class="gtx"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><span class="lab">on Google · 18 reviews</span></span></a>
+   <a class="x2-g" href="https://www.google.com/maps/place/Medico+Construction+%26+Design+-+Clinic+Construction+Contractor/data=!4m2!3m1!1s0x5485dfc41d3657a9:0x48d62d3d7b415af5" target="_blank" rel="noopener"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><span>5-star reviews on Google</span></a>
   </div>
  </div>
 </div></div></section>
 <section class="x3" aria-labelledby="x3-h">
  <h2 class="h2" id="x3-h" data-lines>Finished clinics</h2>
  <p class="sub" data-reveal>Real rooms we built, for every kind of care.</p>
- <div class="x3-strip" tabindex="0" role="region" aria-label="Finished clinics we built. Drag, or use the arrow keys."><div class="x3-track"><figure><img src="img/hd/harvard-place_reception.webp" alt="Harvard Place Medical reception: oak slat front desk lit from below, brass pendants, white waiting chairs" width="520" height="390" loading="lazy" draggable="false"><figcaption>Harvard Place Medical</figcaption></figure><figure><img src="img/strip/integra.webp" alt="Integra Eyecare Centre front desk under pendant lights" width="520" height="390" loading="lazy" draggable="false"><figcaption>Integra Eyecare Centre</figcaption></figure><figure><img src="img/hd/marine-drive_reception.webp" alt="Veterinary hospital reception with a slatted feature wall and terrazzo floor" width="520" height="390" loading="lazy" draggable="false"><figcaption>Veterinary hospital</figcaption></figure><figure><img src="img/strip/woodland.webp" alt="Woodland Veterinary Clinic reception with hanging plants and a tiled front desk" width="520" height="390" loading="lazy" draggable="false"><figcaption>Woodland Veterinary Clinic</figcaption></figure><figure><img src="img/hd/mishe_dispensary.webp" alt="Mishe Optometry frame wall and fitting desks under an oak slat ceiling" width="520" height="390" loading="lazy" draggable="false"><figcaption>Mishe Optometry</figcaption></figure><figure><img src="img/strip/meadowcure.webp" alt="Meadowcure Pharmacy pick-up counter and stocked shelves" width="520" height="390" loading="lazy" draggable="false"><figcaption>Meadowcure Pharmacy</figcaption></figure><figure><img src="img/hd/restore_reception-wide.webp" alt="Restore Sports Medicine front desk with a triangular cut, logo wall and a blue bench" width="520" height="390" loading="lazy" draggable="false"><figcaption>Restore Sports Medicine</figcaption></figure><figure><img src="img/strip/neurofocus.webp" alt="Neurofocus Physiotherapy gym with treatment tables" width="520" height="390" loading="lazy" draggable="false"><figcaption>Neurofocus Physiotherapy</figcaption></figure><figure><img src="img/hd/axis_reception.webp" alt="Axis Primary Care reception desk and waiting chairs" width="520" height="390" loading="lazy" draggable="false"><figcaption>Axis Primary Care</figcaption></figure><figure><img src="img/strip/cornerstone.webp" alt="Cornerstone Pediatric reception with an oak slat front desk" width="520" height="390" loading="lazy" draggable="false"><figcaption>Cornerstone Pediatric</figcaption></figure><figure><img src="img/hd/mt-pleasant_reception.webp" alt="Optometry clinic reception: long curved walnut front desk lit from below" width="520" height="390" loading="lazy" draggable="false"><figcaption>Optometry clinic</figcaption></figure><figure><img src="img/strip/pure.webp" alt="Pure Integrative Pharmacy dispensary and shelves" width="520" height="390" loading="lazy" draggable="false"><figcaption>Pure Integrative Pharmacy</figcaption></figure><figure><img src="img/hd/cur_treatment-room.webp" alt="CüR Laser and Skin treatment room with a ring light, white treatment chair and oak cabinets" width="520" height="390" loading="lazy" draggable="false"><figcaption>CüR Laser &amp; Skin</figcaption></figure><figure><img src="img/hd/white-rock_curved-desk.webp" alt="Bright optometry dispensary with a long curved white front desk" width="520" height="390" loading="lazy" draggable="false"><figcaption>Optometry dispensary</figcaption></figure></div></div>
+ <div class="x3-strip" tabindex="0" role="region" aria-label="Finished clinics we built. Drag, or use the arrow keys."><div class="x3-track"><figure><img src="img/hd/harvard-place_reception.webp" alt="Harvard Place Medical reception: oak slat front desk lit from below, brass pendants, white waiting chairs" width="520" height="390" loading="lazy" draggable="false"><figcaption>Harvard Place Medical</figcaption></figure><figure><img src="img/strip/integra.webp" alt="Integra Eyecare Centre front desk under pendant lights" width="520" height="390" loading="lazy" draggable="false"><figcaption>Integra Eyecare Centre</figcaption></figure><figure><img src="img/strip/smileplus.webp" alt="Smile Plus Dentistry reception: a curved white fluted desk under bare-bulb pendants" width="520" height="390" loading="lazy" draggable="false"><figcaption>Smile Plus Dentistry</figcaption></figure><figure><img src="img/strip/woodland.webp" alt="Woodland Veterinary Clinic reception with hanging plants and a tiled front desk" width="520" height="390" loading="lazy" draggable="false"><figcaption>Woodland Veterinary Clinic</figcaption></figure><figure><img src="img/hd/mishe_dispensary.webp" alt="Mishe Optometry frame wall and fitting desks under an oak slat ceiling" width="520" height="390" loading="lazy" draggable="false"><figcaption>Mishe Optometry</figcaption></figure><figure><img src="img/strip/meadowcure.webp" alt="Meadowcure Pharmacy pick-up counter and stocked shelves" width="520" height="390" loading="lazy" draggable="false"><figcaption>Meadowcure Pharmacy</figcaption></figure><figure><img src="img/hd/restore_reception-wide.webp" alt="Restore Sports Medicine front desk with a triangular cut, logo wall and a blue bench" width="520" height="390" loading="lazy" draggable="false"><figcaption>Restore Sports Medicine</figcaption></figure><figure><img src="img/strip/neurofocus.webp" alt="Neurofocus Physiotherapy gym with treatment tables" width="520" height="390" loading="lazy" draggable="false"><figcaption>Neurofocus Physiotherapy</figcaption></figure><figure><img src="img/hd/axis_reception.webp" alt="Axis Primary Care reception desk and waiting chairs" width="520" height="390" loading="lazy" draggable="false"><figcaption>Axis Primary Care</figcaption></figure><figure><img src="img/strip/cornerstone.webp" alt="Cornerstone Pediatric reception with an oak slat front desk" width="520" height="390" loading="lazy" draggable="false"><figcaption>Cornerstone Pediatric</figcaption></figure><figure><img src="img/strip/pure.webp" alt="Pure Integrative Pharmacy dispensary and shelves" width="520" height="390" loading="lazy" draggable="false"><figcaption>Pure Integrative Pharmacy</figcaption></figure><figure><img src="img/hd/cur_treatment-room.webp" alt="CüR Laser and Skin treatment room with a ring light, white treatment chair and oak cabinets" width="520" height="390" loading="lazy" draggable="false"><figcaption>CüR Laser &amp; Skin</figcaption></figure></div></div>
  <div class="cta " data-reveal><a class="btn" href="#book"><svg width="11" height="11" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9h11M10 4.5 14.5 9 10 13.5"/></svg>Check my unit</a><p class="cta-note">3 quick steps, then we call.</p></div>
 </section>
 <section class="x4 band" aria-labelledby="x4-h"><div class="in">
@@ -1033,8 +1117,8 @@ v.addEventListener('ended',()=>{ev('film_end',{sound:!v.muted});if(v.muted)retur
 <section class="x6 band" aria-labelledby="x6-h"><div class="in">
  <h2 class="h2" id="x6-h" data-lines>What clinic owners say</h2>
  <p class="sub" data-reveal>Owners who built with us, in their own words on Google.</p>
- <p class="x6-link" data-reveal><b class="x6-big">5.0</b><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><span>on Google. <a href="https://www.google.com/maps/place/Medico+Construction+%26+Design+-+Clinic+Construction+Contractor/data=!4m2!3m1!1s0x5485dfc41d3657a9:0x48d62d3d7b415af5" target="_blank" rel="noopener">Read all 18 reviews</a>.</span></p>
- <ul class="x6-cards"><li class="x6-card"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><p>“The process was smooth, and the final result exceeded our expectations.”</p><p class="who"><b>Pure Integrative Pharmacy</b></p></li><li class="x6-card"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><p>“Dal has been great at communicating expectations and is always understanding when things change on the fly.”</p><p class="who"><b>Jasraaj Gill</b></p></li><li class="x6-card"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><p>“He listened to our specific needs and delivered through constructing our dream clinic…”</p><p class="who"><b>Simrin Sangha</b></p></li><li class="x6-card"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><p>“…I trusted the team and stayed pretty hands off while they dealt with strata and the city.”</p><p class="who"><b>Ravinder Sarai</b>Optometry office and optical</p></li><li class="x6-card"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><p>“Their team was professional, efficient, and highly detail-oriented. From start to finish, they communicated clearly and ensured that everything was completed to the highest standard.”</p><p class="who"><b>Mishe Optometry</b>Optometry clinic</p></li><li class="x6-card"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><p>“Worked with Dal and his team from beginning to end on the design, permit process and build out of our veterinary hospital.”</p><p class="who"><b>Loretta Yuen</b>Veterinary hospital</p></li><li class="x6-card"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><p>“He was realistic about timelines during the COVID19 pandemic and worked tirelessly to ensure our clinic opened on time.”</p><p class="who"><b>Simrin Sangha</b>Nurse practitioner clinic</p></li><li class="x6-card"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><p>“Medico Construction completed a full build out of my clinic from dirt floors to a finished optometry clinic and dispensary.”</p><p class="who"><b>Dr Sachdeva</b>Optometry clinic</p></li><li class="x6-card"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><p>“They communicate well and keep you in the loop of the project and its progress.”</p><p class="who"><b>Manjeet Bhalru</b></p></li><li class="x6-card"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><p>“Dal is very professional and quick to respond to all concerns, and you can expect to get the right advice for your healthcare business.”</p><p class="who"><b>Kobe Bhatti</b></p></li><li class="x6-card"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><p>“I ended up hiring the team for the optometry office and again for a separate optical.”</p><p class="who"><b>Ravinder Sarai</b>Optometry office and optical</p></li></ul>
+ <p class="x6-link" data-reveal><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><span>5-star reviews on Google</span><a href="https://www.google.com/maps/place/Medico+Construction+%26+Design+-+Clinic+Construction+Contractor/data=!4m2!3m1!1s0x5485dfc41d3657a9:0x48d62d3d7b415af5" target="_blank" rel="noopener">Read them on Google</a></p>
+ <ul class="x6-cards"><li class="x6-card"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><p>“The process was smooth, and the final result exceeded our expectations.”</p><p class="who"><b>Pure Integrative Pharmacy</b></p></li><li class="x6-card"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><p>“Their team was professional, efficient, and highly detail-oriented. From start to finish, they communicated clearly and ensured that everything was completed to the highest standard.”</p><p class="who"><b>Mishe Optometry</b></p></li><li class="x6-card"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><p>“He was realistic about timelines during the COVID19 pandemic and worked tirelessly to ensure our clinic opened on time.”</p><p class="who"><b>Simrin Sangha</b></p></li><li class="x6-card"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><p>“Dal has been great at communicating expectations and is always understanding when things change on the fly.”</p><p class="who"><b>Jasraaj Gill</b></p></li><li class="x6-card"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><p>“Medico Construction completed a full build out of my clinic from dirt floors to a finished optometry clinic and dispensary.”</p><p class="who"><b>Dr Sachdeva</b></p></li><li class="x6-card"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><p>“I ended up hiring the team for the optometry office and again for a separate optical.”</p><p class="who"><b>Ravinder Sarai</b></p></li><li class="x6-card"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><p>“They communicate well and keep you in the loop of the project and its progress.”</p><p class="who"><b>Manjeet Bhalru</b></p></li><li class="x6-card"><span class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg></span><p>“Dal is very professional and quick to respond to all concerns, and you can expect to get the right advice for your healthcare business.”</p><p class="who"><b>Kobe Bhatti</b></p></li></ul>
  <div class="cta " data-reveal><a class="btn" href="#book"><svg width="11" height="11" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9h11M10 4.5 14.5 9 10 13.5"/></svg>Check my unit</a><p class="cta-note">3 quick steps, then we call.</p></div>
 </div></section>
 <section class="x7" aria-labelledby="x7-h">
@@ -1448,20 +1532,22 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;window.__m=windo
  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.muted=true;const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()}),{rootMargin:'80px 0px'});
  vs.forEach(v=>{v.muted=true;io.observe(v)});window.__m.team={vs}})();
 
-/* ---------- one call to action at a time: the floating bar shows only when no in-page one is on screen ---------- */
-(()=>{const bar=document.querySelector('.pg-sticky');if(!bar)return;const seen=new Map();let past=false;
- const hero=document.querySelector('.x1 .btn');
- const upd=()=>{const any=[...seen.values()].some(Boolean),on=past&&!any;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',String(!on));bar.tabIndex=on?0:-1};
- const io=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting));upd()},{rootMargin:'40px 0px 40px 0px'});
+/* ---------- v27: one call to action at a time, and the top bar, both decided from where the hero is on every scroll ----------
+   (v24 kept "past the hero button" from an observer, which went stale after a jump back to the top) */
+(()=>{const bar=document.querySelector('.pg-sticky'),pill=document.querySelector('.pg-pill'),x1=document.querySelector('.x1'),hero=document.querySelector('.x1 .btn');
+ const wide=matchMedia('(min-width:600px)');const seen=new Map();let raf=0;
+ const upd=()=>{raf=0;const hb=hero?hero.getBoundingClientRect():null,xr=x1?x1.getBoundingClientRect():null;
+  const past=hb?hb.bottom<0:true;                       // the hero's own button has gone above the screen
+  const away=xr?xr.bottom>Math.min(160,innerHeight*.2):false; // the hero still fills the screen: no bar, one logo
+  if(pill)pill.classList.toggle('away',away);
+  if(!bar)return;const any=[...seen.values()].some(Boolean),on=past&&!any&&!(wide.matches&&away);
+  bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',String(!on));bar.tabIndex=on?0:-1};
+ const ask=()=>{if(!raf)raf=requestAnimationFrame(upd)};
+ const io=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting));ask()},{rootMargin:'40px 0px 40px 0px'});
  const watch=()=>document.querySelectorAll('.page .btn, #book').forEach(b=>{if(!seen.has(b)){seen.set(b,false);io.observe(b)}});
- // the bar may only appear once the hero's own button has scrolled away above the screen
- if(hero)new IntersectionObserver(e=>{past=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;upd()}).observe(hero);
- watch();const q=document.querySelector('.xq-card');if(q)new MutationObserver(()=>{for(const k of [...seen.keys()])if(!k.isConnected){io.unobserve(k);seen.delete(k)}watch();upd()}).observe(q,{childList:true,subtree:true});
+ watch();const q=document.querySelector('.xq-card');if(q)new MutationObserver(()=>{for(const k of [...seen.keys()])if(!k.isConnected){io.unobserve(k);seen.delete(k)}watch();ask()}).observe(q,{childList:true,subtree:true});
+ addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);wide.addEventListener('change',ask);upd();
  window.__m.cta={upd,seen}})();
-
-/* ---------- logo chip: no section names, and out of the way while the hero masthead is on screen ---------- */
-(()=>{const p=document.querySelector('.pg-pill'),m=document.querySelector('.x1-mast');if(!p||!m)return;
- new IntersectionObserver(e=>p.classList.toggle('away',e[0].isIntersecting)).observe(m)})();
 })();
 </script>
 <script>/* v25 desktop: the bar's logo goes back to the top instead of opening the phone menu */
