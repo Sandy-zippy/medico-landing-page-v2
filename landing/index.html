@@ -1886,35 +1886,26 @@ new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on){geo();kick()}},{root
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',()=>{geo();kick()});
 pl.complete?geo():pl.addEventListener('load',()=>{geo();kick()});})();</script>
 <style id="hero-center">
-/* Sandy 7 Dec: same hero elements and order, centred, no empty side space. Desktop: headline across the top, then
-   sub-headline + button | film | proof, so the film sits in the middle and both sides are filled. */
+/* Sandy 7 Dec: VSL hero the way VSL pages do it (Hormozi style): centred headline + sub-headline, one big wide
+   player under them, the button under the player, proof under the button. The film is portrait, so it plays
+   inside a 16:9 player whose sides are a soft blurred still of the same film. */
 @media(min-width:600px){
-body .x1{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;grid-template-rows:auto auto 1fr auto auto auto 1fr!important;column-gap:56px!important;row-gap:0!important;align-items:center!important;justify-items:center!important;text-align:center!important;width:min(100%,1240px)!important;margin:0 auto!important;padding:40px 32px 64px!important;box-sizing:border-box;min-height:0!important}
-body .x1-card{display:contents!important}
-body .x1-mast{grid-column:1/-1!important;grid-row:1!important;position:relative!important;top:auto!important;left:auto!important;display:grid!important;justify-items:center!important;text-align:center!important;width:auto!important;max-width:none!important;margin:0 0 28px!important;gap:12px!important}
+body .x1{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;grid-template-columns:none!important;column-gap:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:32px 32px 72px!important;box-sizing:border-box;min-height:0!important}
+body .x1-card{display:flex!important;flex-direction:column!important;align-items:center!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:none!important;box-shadow:none!important;border:0!important}
+body .x1-mast{position:relative!important;top:auto!important;left:auto!important;display:grid!important;justify-items:center!important;text-align:center!important;width:auto!important;max-width:none!important;margin:0 0 22px!important;gap:10px!important}
 body .x1-mast::before{left:50%!important}
-body .x1-card>h1{grid-column:1/-1!important;grid-row:2!important;margin:0 auto 40px!important;text-align:center!important;max-width:none!important}
+body .x1-card>h1{order:1;margin:0 auto!important;text-align:center!important;max-width:none!important}
 body .x1-card>h1 .w{display:block}
-body .x1 .s1-film{grid-column:2!important;grid-row:3/8!important;align-self:center!important;margin:0!important;height:clamp(360px,calc(100svh - 360px),640px)!important;width:auto!important;max-width:none!important}
-body .x1-card>p{grid-column:1!important;grid-row:4!important;align-self:end!important;margin:0!important;max-width:24ch!important;text-align:center!important;font-size:21px!important;line-height:31px!important}
-body .x1-note{font-size:15px!important;line-height:22px!important}
-body .x1 .x1-g{flex-wrap:wrap;justify-content:center;gap:8px 10px;font-size:17px!important;line-height:24px!important}
-body .x1 .x1-g>span:last-child{white-space:nowrap}
-body .x1-quote blockquote{font-size:19px!important;line-height:28px!important;max-width:none!important}
-body .x1-quote figcaption{font-size:14px!important;line-height:20px!important;margin-top:6px}
-body .x1-facts{font-size:15px!important;line-height:22px!important;white-space:nowrap}
-body .x1-card>.btn{grid-column:1!important;grid-row:5!important;margin:28px auto 0!important;justify-self:center!important;align-self:center!important}
-body .x1-note{grid-column:1!important;grid-row:6!important;align-self:start!important;margin:12px 0 0!important;text-align:center!important}
-body .x1-proof{grid-column:3!important;grid-row:3/8!important;align-self:center!important;margin:0!important;padding:0!important;border:0!important;justify-items:center!important;text-align:center!important;max-width:340px!important;width:100%;gap:14px!important}
+body .x1-card>p{order:2;margin:14px auto 0!important;max-width:none!important;text-align:center!important}
+body .x1 .s1-film{order:3;position:relative;grid-column:auto!important;grid-row:auto!important;align-self:center!important;margin:24px auto 0!important;aspect-ratio:16/9!important;height:auto!important;width:min(1040px,calc(100vw - 64px),calc((100svh - 440px) * 16 / 9))!important;min-width:min(560px,calc(100vw - 64px));max-width:none!important;background:#06182C;overflow:hidden;isolation:isolate}
+body .x1 .s1-film::before{content:"";position:absolute;inset:-40px;background:url(vid/vsl-poster.webp) center/cover;filter:blur(36px) brightness(.55) saturate(1.1);z-index:-1}
+body .x1 .s1-v{position:absolute;inset:0;margin:auto;width:auto!important;height:100%!important;max-width:100%;object-fit:contain!important;box-shadow:0 0 60px rgba(0,0,0,.45)}
+body .x1-card>.btn{order:4;margin:24px auto 0!important;justify-self:center!important;align-self:center!important}
+body .x1-note{margin:12px 0 0!important;text-align:center!important;grid-row:auto!important}
+body .x1-proof{margin:36px auto 0!important;padding-top:28px;border-top:1px solid rgba(255,255,255,.14);justify-items:center!important;text-align:center!important;max-width:680px!important;width:100%;grid-row:auto!important;gap:12px!important}
 }
-@media(min-width:600px) and (max-width:959.98px){
-body .x1{grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:auto auto 1fr auto auto auto auto 1fr!important;column-gap:36px!important;padding:72px 28px 96px!important}
-body .x1 .s1-film{grid-column:1!important;grid-row:3/9!important;height:clamp(320px,calc(100svh - 520px),480px)!important}
-body .x1-card>p{font-size:19px!important;line-height:28px!important}body .x1-quote blockquote{font-size:17px!important;line-height:25px!important}
-body .x1-card>p,body .x1-card>.btn,body .x1-note{grid-column:2!important}
-body .x1-proof{grid-column:2!important;grid-row:7!important;align-self:start!important;margin-top:32px!important;padding-top:24px!important;border-top:1px solid rgba(255,255,255,.14)!important;max-width:none!important}
-}
-@media(min-width:1800px){body .x1{width:min(100%,1720px)!important;column-gap:96px!important;padding-top:64px!important}body .x1 .s1-film{height:clamp(480px,calc(100svh - 440px),900px)!important}body .x1-mast{margin-bottom:40px!important}body .x1-card>h1{margin-bottom:56px!important}body .x1-card>.btn{margin-top:40px!important}body .x1-proof{max-width:520px!important}body .x1-card>p{font-size:30px!important;line-height:42px!important}body .x1-note,body .x1-facts{font-size:20px!important;line-height:28px!important}body .x1 .x1-g{font-size:23px!important;line-height:30px!important}body .x1-quote blockquote{font-size:26px!important;line-height:38px!important}body .x1-quote figcaption{font-size:18px!important;line-height:24px!important}body .x1 .s1-film{height:clamp(480px,calc(100svh - 480px),900px)!important}}
+@media(min-width:600px) and (max-width:959.98px){body .x1 .s1-film{width:calc(100vw - 56px)!important;min-width:0}body .x1{padding:32px 28px 64px!important}}
+@media(min-width:1800px){body .x1 .s1-film{width:min(1500px,calc(100vw - 96px),calc((100svh - 560px) * 16 / 9))!important}body .x1-mast{margin-bottom:32px!important}body .x1-card>p{margin-top:24px!important}body .x1 .s1-film,body .x1-card>.btn{margin-top:48px!important}body .x1-proof{margin-top:48px!important;padding-top:36px;max-width:900px!important}}
 @media(max-width:599.98px){body .x1-card>h1,body .x1-card>p{text-align:center!important;margin-left:auto!important;margin-right:auto!important}}
 </style>
 </body></html>
