@@ -1885,4 +1885,22 @@ const kick=()=>{if(!raf&&on)raf=requestAnimationFrame(tick)};
 new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on){geo();kick()}},{rootMargin:'200px 0px'}).observe(run);
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',()=>{geo();kick()});
 pl.complete?geo():pl.addEventListener('load',()=>{geo();kick()});})();</script>
+<style id="hero-center">
+/* Sandy 7 Dec: same hero elements and order, centred like the rest of the page, one spacing rhythm */
+@media(min-width:600px){
+body .x1{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;grid-template-columns:none!important;column-gap:0!important;padding:48px 24px 80px!important;width:100%!important;box-sizing:border-box}
+body .x1-mast{position:relative!important;top:auto!important;left:auto!important;display:grid!important;justify-items:center!important;text-align:center!important;width:auto!important;max-width:none!important;margin:0 0 32px!important;gap:14px!important}
+body .x1-mast::before{left:50%!important}
+body .x1-card{display:flex!important;flex-direction:column!important;align-items:center!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:none!important;box-shadow:none!important;border:0!important}
+body .x1-card>h1{order:1;margin:0 auto!important;text-align:center!important;max-width:none!important}
+body .x1-card>h1 .w{display:block}
+body .x1-card>p{order:2;margin:20px auto 0!important;max-width:34ch!important;text-align:center!important}
+body .x1 .s1-film{order:3;grid-column:auto!important;grid-row:auto!important;align-self:center!important;margin:32px auto 0!important;height:clamp(340px,calc(100svh - 500px),620px)!important;width:auto!important;max-width:100%!important}
+body .x1-card>.btn{order:4;margin:28px auto 0!important;justify-self:center!important;align-self:center!important}
+body .x1-note{margin:14px 0 0!important;text-align:center!important;grid-row:auto!important}
+body .x1-proof{margin:40px auto 0!important;padding-top:32px;border-top:1px solid rgba(255,255,255,.14);justify-items:center!important;text-align:center!important;max-width:640px!important;width:100%;grid-row:auto!important;gap:12px!important}
+}
+@media(min-width:1800px){body .x1 .s1-film{height:clamp(420px,calc(100svh - 640px),860px)!important}body .x1-mast{margin-bottom:56px!important}body .x1-card>p{margin-top:28px!important}body .x1 .s1-film,body .x1-card>.btn{margin-top:56px!important}body .x1-proof{margin-top:56px!important;padding-top:40px;max-width:820px!important}}
+@media(max-width:599.98px){body .x1-card>h1,body .x1-card>p{text-align:center!important;margin-left:auto!important;margin-right:auto!important}}
+</style>
 </body></html>
