@@ -16,31 +16,44 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "landing/index.html", ROOT / "landing/g"
 
 # slug: (search term the page answers, headline first line, headline second line, line under it)
-# Each headline answers what that searcher is thinking. Every fact in it is already further down the same page.
+# The headline answers what THAT searcher is asking (Sandy, 29 Dec 2026: "we need to map these people into different awareness stages").
+# Someone typing "dental clinic construction" is choosing a builder: who are you, have you done mine, how is it priced? They are not asking about
+# drains or leases, so those words fail below. Every fact is already further down the same page.
+PROOF = "See {}, How We Price The Work And What Owners Say."
 PAGES = {
- "medical-construction": ("Medical Construction", "You Know Medicine.", "We Know Medical Construction.",
+ "medical-construction": ("Medical Construction", "Medical Construction", "By People Who Only Build Healthcare.", PROOF.format("Finished Clinics")),
+ "medical-clinic-construction": ("Medical Clinic Construction", "Medical Clinic Construction", "At A Fixed Price.",
+   "You Approve Every Change Before Work Moves Forward."),
+ "build-a-medical-clinic": ("Build A Medical Clinic", "Ready To Build A Medical Clinic?", "Start With A Floor Plan.",
    "See What Could Change Your Cost And Opening Date, Before You Build."),
- "medical-clinic-construction": ("Medical Clinic Construction", "Medical Clinic Construction Starts", "Before The Lease.",
-   "Exits, Sinks And Power Can Change Your Cost. See What To Check."),
- "build-a-medical-clinic": ("Build A Medical Clinic", "Before You Build A Medical Clinic,", "Check The Unit.",
-   "See What Could Change Your Cost And Opening Date, While Your Plan Is Still On Paper."),
- "medical-office-construction": ("Medical Office Construction", "Planning Medical Office Construction?", "Start With The Unit.",
-   "What Is Already There Can Change Your Cost And Opening Date."),
+ "medical-office-construction": ("Medical Office Construction", "Medical Office Construction", "That Leaves You With Your Patients.",
+   "We Handle The Drawings, The Permits And The Build."),
  "clinic-design-build": ("Clinic Design Build", "With Clinic Design Build,", "The People Who Draw It Also Build It.",
    "We Price Your Design While We Draw It, So Fewer Changes Come Later."),
- "dental-construction": ("Dental Construction", "You Know Dentistry.", "We Know Dental Construction.",
-   "See What Could Change Your Cost And Opening Date, Before You Build."),
- "dental-clinic-construction": ("Dental Clinic Construction", "Dental Clinic Construction Starts", "Under The Floor.",
-   "Dental Chairs Need Water, Drains And Power. See What To Check In Your Unit."),
- "dental-office-build-out": ("Dental Office Build-Out", "Before Your Dental Office Build-Out,", "Check The Unit.",
-   "The Plumbing And Power Already There Can Change Your Cost."),
- "pharmacy-construction": ("Pharmacy Construction", "You Know Pharmacy.", "We Know Pharmacy Construction.",
-   "Your College Inspects The Layout Before You Open. See What Else To Plan For."),
- "veterinary-clinic-construction": ("Veterinary Clinic Construction", "You Know Animals.", "We Know Veterinary Clinic Construction.",
-   "See What Could Change Your Cost And Opening Date, Before You Build."),
+ "medical-clinic-design": ("Medical Clinic Design", "Medical Clinic Design", "By The People Who Will Build It.",
+   "See Finished Rooms, Then Get A Floor Plan For Yours."),
+ "dental-construction": ("Dental Construction", "Dental Construction", "By People Who Only Build Healthcare.", PROOF.format("Smile Plus Dentistry")),
+ "dental-clinic-construction": ("Dental Clinic Construction", "Dental Clinic Construction", "At A Fixed Price.",
+   "You Approve Every Change Before Work Moves Forward."),
+ "dental-office-build-out": ("Dental Office Build-Out", "Your Dental Office Build-Out,", "Priced From Your Plans.",
+   "No Plans Yet? Our Architects Can Draw Them First."),
+ "dental-office-design": ("Dental Office Design", "Dental Office Design", "By The People Who Will Build It.",
+   "See Finished Rooms, Then Get A Floor Plan For Yours."),
+ "pharmacy-construction": ("Pharmacy Construction", "Pharmacy Construction", "By People Who Know Your College\u2019s Rules.", PROOF.format("Optima Pharmacy")),
+ "veterinary-clinic-construction": ("Veterinary Clinic Construction", "Veterinary Clinic Construction", "By People Who Only Build Healthcare.", "See Woodland Veterinary And What Owners Say."),
  "medico-construction": ("Medico Construction", "Medico Construction Is Now", "The Medico Group.",
-   "We Still Only Build Healthcare. See What Could Change Your Cost And Opening Date."),
+   "We Still Only Build Healthcare. See The Clinics We Have Finished."),
 }
+# The button says what this searcher wants next. "Check My Unit" is the main page's button and stays there.
+ASK = {"medical-clinic-design": "Start My Floor Plan", "dental-office-design": "Start My Floor Plan", "build-a-medical-clinic": "Start My Floor Plan"}
+# These open on a finished room of the searcher's own kind. The film opens on a man under a bare ceiling, which does not tell a dentist "we build
+# dental" or show a design searcher a room. The general medical pages and the Medico page keep the film.
+_D = ("dental", "A finished dental treatment room at Smile Plus Dentistry, built by Medico")
+ROOM = {"dental-construction": _D, "dental-clinic-construction": _D, "dental-office-build-out": _D, "dental-office-design": _D,
+        "medical-clinic-design": ("medical", "A finished medical exam room built by Medico"),
+        "pharmacy-construction": ("pharmacy", "The finished counter at Optima Pharmacy, built by Medico"),
+        "veterinary-clinic-construction": ("veterinary", "A finished room at Woodland Veterinary Clinic, built by Medico")}
+QUIZ = re.compile(r"\b(drains?|sinks?|plumbing|power|exits?|lease|under the floor|check (the|your|my) unit|does your|is your)\b", re.I)
 
 TITLE = "<title>The Medico Group: Turnkey Clinics</title>"
 DESC = '<meta name="description" content="Turnkey healthcare clinics. Design, permits and construction by one team. 100+ clinics built.">'
@@ -65,6 +78,18 @@ def build(base, slug):
     p = swap(p, DESC, f'<meta name="description" content="{e(who)} healthcare-only team. Design, permits and construction together. 100+ clinics built.">')
     p = swap(p, H1, f'<h1 id="x1-h" data-lines>{e(lead)} <span class="w">{e(turn)}</span></h1>')
     p = swap(p, SUB, f"<p>{e(sub)}</p>")
+    ask = ASK.get(slug, "Ask For A Price")
+    assert p.count("Check My Unit") >= 7, "the page changed: the buttons are gone"
+    p = p.replace("Check My Unit", ask)
+    p = swap(p, 'id="x7-h" data-lines>Check Your Unit<', f'id="x7-h" data-lines>{ask}<')
+    if slug in ROOM:
+        room, alt = ROOM[slug]
+        a, z = p.index('<div class="s1-film">'), p.index('<h1 id="x1-h"')
+        p = p[:a] + (f'<div class="s1-film"><picture><source media="(max-width:599.98px)" srcset="img/rooms/{room}-square.webp"><img class="s1-v" src="img/rooms/{room}-wide.webp" alt="{e(alt)}" width="1200" height="628" fetchpriority="high"></picture>'
+                     f'<style>body .x1 .s1-film::before{{background-image:url(img/rooms/{room}-wide.webp)!important}}body .x1 .s1-film picture{{display:contents}}body .x1 .s1-film .s1-v{{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover!important}}</style></div>\n  ') + p[z:]
+        a = p.index("<script>", p.index('class="x1-proof"')); z = p.index("</script>", a) + 9
+        assert "s1-film" in p[a:z]; p = p[:a] + p[z:]
+        p = p.replace("srcset=\"img/", "srcset=\"../../img/")
     p = swap(p, PAGE, f"page:'g/{slug}'")
     p = swap(p, THANKS, "THANKS:'../../thank-you.html'")
     return ASSET.sub(r"\1../../\2", p)
@@ -77,6 +102,7 @@ def problems(slug, p):
     if term.lower() not in hero.lower() : bad.append("search term missing from the headline")
     hero += " " + sub
     if re.search(r"\b(vet|vets|BC|British Columbia|Vancouver|Alberta|renovation|tenant|free|\$0)\b", hero, re.I): bad.append("banned word in the hero")
+    if QUIZ.search(hero): bad.append("quizzes the searcher about their building instead of answering them")
     if re.search(r"(?:^|\s)[a-z]", hero): bad.append("a word without a capital in the hero")
     if ASSET.search(p): bad.append("an asset path was not moved")
     for f in set(re.findall(r"""["'(]\.\./\.\./((?:(?:img|vid|film22)/[\w./-]+|tags)\.\w+)""", p)):
