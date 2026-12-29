@@ -11,9 +11,12 @@ let bad=0;const fail=m=>{bad++;console.log('FAIL',m)};
 // name, link, email, backend answer, Google leads wanted, Meta leads wanted
 const C=[['Google click','?gclid=G1&utm_source=google','a.b@clinic.ca',{success:true},1,0],['Meta click','?fbclid=F1&utm_source=facebook','a.b@clinic.ca',{success:true},1,1],
  ['no ad','','a.b@clinic.ca',{success:true},1,1],['our own test address','?fbclid=F1','qa@example.com',{success:true},1,0],
- ['junk','?fbclid=F1','a.b@clinic.ca',{success:true,junk:true},0,0],['refused','','a.b@clinic.ca',{success:false},0,0]];
+ ['junk','?fbclid=F1','a.b@clinic.ca',{success:true,junk:true},0,0],['refused','','a.b@clinic.ca',{success:false},0,0],
+ ['came back later without the ad link','','a.b@clinic.ca',{success:true},1,0,'?gclid=G1&utm_source=google&utm_term=dental+construction',89,'G1'],
+ ['came back after 91 days','','a.b@clinic.ca',{success:true},1,1,'?gclid=G1&utm_source=google',91,''],
+ ['Google first, Meta click later','?fbclid=F2&utm_source=facebook','a.b@clinic.ca',{success:true},1,1,'?gclid=G1&utm_source=google',1,'F2']];
 (async()=>{const b=await chromium.launch();
-const run=async(host,[name,qs,email,reply,wantG,wantM])=>{const c=await b.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'}),seen=[],posts=[];
+const run=async(host,[name,qs,email,reply,wantG,wantM,first,age,wantId])=>{const c=await b.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'}),seen=[],posts=[];
  await c.exposeFunction('_seen',a=>seen.push(a));
  await c.route('**/*',r=>{const u=new URL(r.request().url());
   if(u.origin==host){let f=ROOT+decodeURIComponent(u.pathname);if(f.endsWith('/'))f+='index.html';return fs.existsSync(f)?r.fulfill({path:f,contentType:T[f.split('.').pop()]||'text/plain'}):(fail('missing file '+u.pathname),r.fulfill({status:404}))}
@@ -22,12 +25,15 @@ const run=async(host,[name,qs,email,reply,wantG,wantM])=>{const c=await b.newCon
   if(u.hostname=='connect.facebook.net')return r.fulfill({contentType:T.js,body:FB});
   return r.abort()});
  const p=await c.newPage();p.on('pageerror',e=>fail(name+' script error '+e.message));
+ if(first){await p.goto(host+'/landing/'+first);if(age)await p.evaluate(a=>{const o=JSON.parse(localStorage.medico_ad);o.t-=a*864e5;localStorage.medico_ad=JSON.stringify(o)},age)}
  await p.goto(host+'/landing/'+qs);const f=p.locator('[data-form]').first();
  await f.locator('.opt').first().click();await f.locator('.opt').nth(1).click();
  await f.locator('[name=full_name]').fill('Ann Bee');await f.locator('[name=phone]').fill('604 555 0100');await f.locator('[name=email]').fill(email);await f.locator('.go').click();
  if(reply.success){await p.waitForURL('**/thank-you.html',{timeout:6000}).catch(()=>fail(name+': no thank-you page'));await p.waitForTimeout(300);await p.reload();await p.waitForTimeout(300)}else await p.waitForTimeout(500);
  const live=host==HOST,g=seen.filter(x=>x[0]=='g'&&x[2]=='conversion'&&x[3].send_to==LEAD),m=seen.filter(x=>x[0]=='m'&&x[1]=='track'&&x[2]=='Lead'),d=posts[0]||{};
  const G=new Set(g.map(x=>x[3].transaction_id)).size;
+ if(wantId!==undefined&&(d.gclid||d.fbclid||'')!==wantId)fail(`${name}: saved ad click '${d.gclid||d.fbclid||''}', wanted '${wantId}'`);
+ if(wantId==='F2'&&d.gclid)fail(name+': two ad clicks mixed');
  if(G!=(live?wantG:0))fail(`${name}: ${G} Google leads`);
  if(g.some(x=>x[3].transaction_id!==d.submitted_at))fail(name+': Google id does not match the lead');
  if(m.length!=(live?wantM:0))fail(`${name}: ${m.length} Meta leads`);
