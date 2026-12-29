@@ -14,3 +14,8 @@ Spec: `BRIEF.md` (Sandy's locked brief, 24 Sep 2026). Keyword map: `../ads/KEYWO
 - Form lead destination is connected LAST (after design sign-off). Until then `app.js` refuses to send.
 
 Hosting: GitHub Pages only.
+
+## Landing page tracking (lp.themedicogroup.com/landing/)
+`landing/tags.js` holds Google, Meta and Clarity for the landing page and its thank-you page, and runs only on the live address.
+A lead counts after the backend accepts it: Google on submit with a backstop on the thank-you page, Meta once on the thank-you page.
+Google clicks are never sent to Meta. Check: `NODE_PATH=$(npm root -g) node qa/landing_tracking_test.js`
