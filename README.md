@@ -15,6 +15,12 @@ Spec: `BRIEF.md` (Sandy's locked brief, 24 Sep 2026). Keyword map: `../ads/KEYWO
 
 Hosting: GitHub Pages only.
 
+## Google Ads keyword versions (29 Dec 2026)
+
+`landing/g/<slug>/` are copies of `landing/` with the tab title, description, headline and the line under it matched to one search theme.
+Edit `landing/index.html` or the word list in `tools/google_pages.py`, then run `python3 tools/google_pages.py`. Never edit a copy by hand.
+Check: `NODE_PATH=$(npm root -g) node qa/google_pages_test.js`.
+
 ## Landing page tracking (lp.themedicogroup.com/landing/)
 `landing/tags.js` holds Google, Meta and Clarity for the landing page and its thank-you page, and runs only on the live address.
 A lead counts after the backend accepts it: Google on submit with a backstop on the thank-you page, Meta once on the thank-you page.
