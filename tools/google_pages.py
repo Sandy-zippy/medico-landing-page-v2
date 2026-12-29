@@ -32,15 +32,15 @@ PAGES = {
    "We Price Your Design While We Draw It, So Fewer Changes Come Later."),
  "medical-clinic-design": ("Medical Clinic Design", "Medical Clinic Design", "By The People Who Will Build It.",
    "See Finished Rooms, Then Get A Floor Plan For Yours."),
- "dental-construction": ("Dental Construction", "Dental Construction", "By People Who Only Build Healthcare.", PROOF.format("Smile Plus Dentistry")),
+ "dental-construction": ("Dental Construction", "Dental Construction", "By People Who Only Build Healthcare.", PROOF.format("Finished Dental Rooms")),
  "dental-clinic-construction": ("Dental Clinic Construction", "Dental Clinic Construction", "At A Fixed Price.",
    "You Approve Every Change Before Work Moves Forward."),
  "dental-office-build-out": ("Dental Office Build-Out", "Your Dental Office Build-Out,", "Priced From Your Plans.",
    "No Plans Yet? Our Architects Can Draw Them First."),
  "dental-office-design": ("Dental Office Design", "Dental Office Design", "By The People Who Will Build It.",
    "See Finished Rooms, Then Get A Floor Plan For Yours."),
- "pharmacy-construction": ("Pharmacy Construction", "Pharmacy Construction", "By People Who Know Your College\u2019s Rules.", PROOF.format("Optima Pharmacy")),
- "veterinary-clinic-construction": ("Veterinary Clinic Construction", "Veterinary Clinic Construction", "By People Who Only Build Healthcare.", "See Woodland Veterinary And What Owners Say."),
+ "pharmacy-construction": ("Pharmacy Construction", "Pharmacy Construction", "By People Who Know Your College\u2019s Rules.", "See Finished Pharmacies And How We Price The Work."),
+ "veterinary-clinic-construction": ("Veterinary Clinic Construction", "Veterinary Clinic Construction", "By People Who Only Build Healthcare.", "See Finished Veterinary Clinics And What Owners Say."),
  "medico-construction": ("Medico Construction", "Medico Construction Is Now", "The Medico Group.",
    "We Still Only Build Healthcare. See The Clinics We Have Finished."),
 }
@@ -53,6 +53,13 @@ ROOM = {"dental-construction": _D, "dental-clinic-construction": _D, "dental-off
         "medical-clinic-design": ("medical", "A finished medical exam room built by Medico"),
         "pharmacy-construction": ("pharmacy", "The finished counter at Optima Pharmacy, built by Medico"),
         "veterinary-clinic-construction": ("veterinary", "A finished room at Woodland Veterinary Clinic, built by Medico")}
+# The ad promises "See Dental Rooms We Built", so the finished work opens with four rooms of the searcher's own kind, then every other kind.
+KIND = {k: "dental" if "dental" in k else "pharmacy" if "pharmacy" in k else "veterinary" if "veterinary" in k else "medical" for k in PAGES if k != "medico-construction"}
+OWN = {"medical": ("Finished Medical Clinics", ["Exam Room", "Exam Room", "Exam Room", "Front Desk"]),
+       "dental": ("Finished Dental Clinics", ["Treatment Room", "Treatment Room", "Treatment Room", "Treatment Room And Hall"]),
+       "pharmacy": ("Finished Pharmacies", ["Pick-Up Counter", "Shelves And Dispensary", "Shelves And Drop-Off", "Counter And Shelves"]),
+       "veterinary": ("Finished Veterinary Clinics", ["Treatment Area", "Front Desk", "Exam Room", "Front Desk And Hall"])}
+STRIP = '<div class="x3-track">'
 QUIZ = re.compile(r"\b(drains?|sinks?|plumbing|power|exits?|lease|under the floor|check (the|your|my) unit|does your|is your)\b", re.I)
 
 TITLE = "<title>The Medico Group: Turnkey Clinics</title>"
@@ -90,6 +97,12 @@ def build(base, slug):
         a = p.index("<script>", p.index('class="x1-proof"')); z = p.index("</script>", a) + 9
         assert "s1-film" in p[a:z]; p = p[:a] + p[z:]
         p = p.replace("srcset=\"img/", "srcset=\"../../img/")
+    if slug in KIND:
+        k = KIND[slug]; title, rooms = OWN[k]
+        figs = "".join(f'<figure><img src="img/rooms/{k}-{i}.webp" alt="{k.capitalize()} {r.lower()} built by Medico" width="520" height="390" loading="lazy" draggable="false"><figcaption><b>{k.capitalize()}</b> · {r}</figcaption></figure>' for i, r in enumerate(rooms, 1))
+        p = swap(p, STRIP, STRIP + figs)
+        p = swap(p, 'id="x3-h" data-lines>Finished Clinics<', f'id="x3-h" data-lines>{title}<')
+        p = swap(p, "Real Rooms We Built, For Every Kind Of Care.", "Real Rooms We Built. Swipe For Every Other Kind Of Care.")
     p = swap(p, PAGE, f"page:'g/{slug}'")
     p = swap(p, THANKS, "THANKS:'../../thank-you.html'")
     return ASSET.sub(r"\1../../\2", p)
@@ -102,6 +115,8 @@ def problems(slug, p):
     if term.lower() not in hero.lower() : bad.append("search term missing from the headline")
     hero += " " + sub
     if re.search(r"\b(vet|vets|BC|British Columbia|Vancouver|Alberta|renovation|tenant|free|\$0)\b", hero, re.I): bad.append("banned word in the hero")
+    if re.search(r"smile ?plus|optima|woodland|axis|mishe", hero, re.I): bad.append("a client's name in the hero: the searcher has not heard of them")
+    if slug in KIND and STRIP + f'<figure><img src="../../img/rooms/{KIND[slug]}-1.webp"' not in p: bad.append("the finished work does not open with the searcher's own kind of clinic")
     if QUIZ.search(hero): bad.append("quizzes the searcher about their building instead of answering them")
     if re.search(r"(?:^|\s)[a-z]", hero): bad.append("a word without a capital in the hero")
     if ASSET.search(p): bad.append("an asset path was not moved")
