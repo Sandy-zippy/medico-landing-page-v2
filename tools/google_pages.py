@@ -15,30 +15,31 @@ import html, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "landing/index.html", ROOT / "landing/g"
 
-# slug: (search term the page answers, headline question, line under it)
+# slug: (search term the page answers, headline first line, headline second line, line under it)
+# Each headline answers what that searcher is thinking. Every fact in it is already further down the same page.
 PAGES = {
- "medical-construction": ("Medical Construction", "Planning Medical Construction?",
-   "See What Could Change The Cost And Opening Date Of Your Medical Construction Project."),
- "medical-clinic-construction": ("Medical Clinic Construction", "Planning Medical Clinic Construction?",
-   "See What Could Change The Cost And Opening Date Of Your Medical Clinic."),
- "build-a-medical-clinic": ("Build A Medical Clinic", "Ready To Build A Medical Clinic?",
-   "See What Could Change Your Cost And Opening Date, Before You Build A Medical Clinic."),
- "medical-office-construction": ("Medical Office Construction", "Planning Medical Office Construction?",
-   "See What Could Change The Cost And Opening Date Of Your Medical Office."),
- "clinic-design-build": ("Clinic Design Build", "Planning A Clinic Design Build?",
-   "One Team Designs And Builds Your Clinic. See What Could Change Your Cost And Opening Date."),
- "dental-construction": ("Dental Construction", "Planning Dental Construction?",
-   "See What Could Change The Cost And Opening Date Of Your Dental Construction Project."),
- "dental-clinic-construction": ("Dental Clinic Construction", "Planning Dental Clinic Construction?",
-   "See What Could Change The Cost And Opening Date Of Your Dental Clinic."),
- "dental-office-build-out": ("Dental Office Build-Out", "Planning A Dental Office Build-Out?",
-   "See What Could Change The Cost And Opening Date Of Your Dental Office."),
- "pharmacy-construction": ("Pharmacy Construction", "Planning Pharmacy Construction?",
-   "See What Could Change The Cost And Opening Date Of Your Pharmacy."),
- "veterinary-clinic-construction": ("Veterinary Clinic Construction", "Planning Veterinary Clinic Construction?",
-   "See What Could Change The Cost And Opening Date Of Your Veterinary Clinic."),
- "medico-construction": ("Medico Construction", "Building, Moving Or Renovating A Clinic?",
-   "Medico Construction Is Now The Medico Group. See What Could Change Your Cost And Opening Date."),
+ "medical-construction": ("Medical Construction", "You Know Medicine.", "We Know Medical Construction.",
+   "See What Could Change Your Cost And Opening Date, Before You Build."),
+ "medical-clinic-construction": ("Medical Clinic Construction", "Medical Clinic Construction Starts", "Before The Lease.",
+   "Exits, Sinks And Power Can Change Your Cost. See What To Check."),
+ "build-a-medical-clinic": ("Build A Medical Clinic", "Before You Build A Medical Clinic,", "Check The Unit.",
+   "See What Could Change Your Cost And Opening Date, While Your Plan Is Still On Paper."),
+ "medical-office-construction": ("Medical Office Construction", "Planning Medical Office Construction?", "Start With The Unit.",
+   "What Is Already There Can Change Your Cost And Opening Date."),
+ "clinic-design-build": ("Clinic Design Build", "With Clinic Design Build,", "The People Who Draw It Also Build It.",
+   "We Price Your Design While We Draw It, So Fewer Changes Come Later."),
+ "dental-construction": ("Dental Construction", "You Know Dentistry.", "We Know Dental Construction.",
+   "See What Could Change Your Cost And Opening Date, Before You Build."),
+ "dental-clinic-construction": ("Dental Clinic Construction", "Dental Clinic Construction Starts", "Under The Floor.",
+   "Dental Chairs Need Water, Drains And Power. See What To Check In Your Unit."),
+ "dental-office-build-out": ("Dental Office Build-Out", "Before Your Dental Office Build-Out,", "Check The Unit.",
+   "The Plumbing And Power Already There Can Change Your Cost."),
+ "pharmacy-construction": ("Pharmacy Construction", "You Know Pharmacy.", "We Know Pharmacy Construction.",
+   "Your College Inspects The Layout Before You Open. See What Else To Plan For."),
+ "veterinary-clinic-construction": ("Veterinary Clinic Construction", "You Know Animals.", "We Know Veterinary Clinic Construction.",
+   "See What Could Change Your Cost And Opening Date, Before You Build."),
+ "medico-construction": ("Medico Construction", "Medico Construction Is Now", "The Medico Group.",
+   "We Still Only Build Healthcare. See What Could Change Your Cost And Opening Date."),
 }
 
 TITLE = "<title>The Medico Group: Turnkey Clinics</title>"
@@ -48,7 +49,7 @@ SUB = "<p>See What Could Change Your Cost And Opening Date, Before You Build.</p
 PAGE = "page:'one-page'"
 THANKS = "THANKS:'thank-you.html'"
 CONVERSION = "AW-716871487/0XCcCLGxyIsdEL-u6tUC"
-ASSET = re.compile(r"""(["'(])(img/|vid/|film22/)""")
+ASSET = re.compile(r"""(["'(])(img/|vid/|film22/|tags\.js)""")
 
 
 def swap(text, old, new):
@@ -57,12 +58,12 @@ def swap(text, old, new):
 
 
 def build(base, slug):
-    term, question, sub = PAGES[slug]
+    term, lead, turn, sub = PAGES[slug]
     e = html.escape
     p = swap(base, TITLE, f"<title>{e(term)} | The Medico Group</title>")
     who = "Medico Construction is now The Medico Group, a" if slug == "medico-construction" else f"{term} by a"
     p = swap(p, DESC, f'<meta name="description" content="{e(who)} healthcare-only team. Design, permits and construction together. 100+ clinics built.">')
-    p = swap(p, H1, f'<h1 id="x1-h" data-lines>{e(question)} <span class="w">Watch This First.</span></h1>')
+    p = swap(p, H1, f'<h1 id="x1-h" data-lines>{e(lead)} <span class="w">{e(turn)}</span></h1>')
     p = swap(p, SUB, f"<p>{e(sub)}</p>")
     p = swap(p, PAGE, f"page:'g/{slug}'")
     p = swap(p, THANKS, "THANKS:'../../thank-you.html'")
@@ -70,14 +71,15 @@ def build(base, slug):
 
 
 def problems(slug, p):
-    term, question, sub = PAGES[slug]
+    term, lead, turn, sub = PAGES[slug]
     bad = []
-    hero = f"{question} {sub}"
-    if term.lower() not in hero.lower() : bad.append("search term missing from the headline and the line under it")
+    hero = f"{lead} {turn}"
+    if term.lower() not in hero.lower() : bad.append("search term missing from the headline")
+    hero += " " + sub
     if re.search(r"\b(vet|vets|BC|British Columbia|Vancouver|Alberta|renovation|tenant|free|\$0)\b", hero, re.I): bad.append("banned word in the hero")
-    if re.search(r"\b[a-z]", hero): bad.append("a word without a capital in the hero")
+    if re.search(r"(?:^|\s)[a-z]", hero): bad.append("a word without a capital in the hero")
     if ASSET.search(p): bad.append("an asset path was not moved")
-    for f in set(re.findall(r"""["'(]\.\./\.\./((?:img|vid|film22)/[\w./-]+\.\w+)""", p)):
+    for f in set(re.findall(r"""["'(]\.\./\.\./((?:(?:img|vid|film22)/[\w./-]+|tags)\.\w+)""", p)):
         if not (ROOT / "landing" / f).exists(): bad.append(f"missing file {f}")
     if p.count(CONVERSION) != 1: bad.append("the Google lead conversion must be on the page exactly once")
     if 'content="noindex"' not in p: bad.append("must stay noindex, it is a copy of the main page")

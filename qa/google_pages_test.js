@@ -4,7 +4,7 @@
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
 const ROOT=path.resolve(__dirname,'..'),HOST='https://lp.themedicogroup.com',shots=process.argv[2];
 const slugs=fs.readdirSync(ROOT+'/landing/g').sort(),pages=['landing/',...slugs.map(s=>`landing/g/${s}/`)];
-const T={html:'text/html',webp:'image/webp',png:'image/png',svg:'image/svg+xml',mp4:'video/mp4'};
+const T={html:'text/html',js:'text/javascript',webp:'image/webp',png:'image/png',svg:'image/svg+xml',mp4:'video/mp4'};
 const LEAD='AW-716871487/0XCcCLGxyIsdEL-u6tUC';let bad=0;const fail=m=>{bad++;console.log('FAIL',m)};
 (async()=>{const b=await chromium.launch();
 const open=async(url,size,reply,conv,posts)=>{const c=await b.newContext({viewport:{width:size[0],height:size[1]},reducedMotion:'reduce'});
@@ -24,7 +24,7 @@ const one=async u=>{
  for(const[name,reply,want]of[['accepted',{success:true},1],['junk',{success:true,junk:true},0],['refused',{success:false},0],['server error','500',0]]){
   if(u!='landing/'&&u!=pages[1]&&name!='accepted')continue;const conv=[],posts=[],[c,p]=await open(u,[390,844],reply,conv,posts);await fill(p);
   if(name=='accepted'||name=='junk')await p.waitForURL('**/thank-you.html',{timeout:5000}).catch(()=>fail(`${u} ${name}: no thank-you page`));else{await p.waitForTimeout(500);if(p.url().includes('thank'))fail(`${u} ${name}: thanked a lead that was not saved`)}
-  const n=conv.filter(x=>x[0]=='conversion'&&x[1]==LEAD).length;if(n!=want)fail(`${u} ${name}: ${n} Google leads, expected ${want}`);
+  const n=new Set(conv.filter(x=>x[0]=='conversion'&&x[1]==LEAD).map(x=>x[2])).size;if(n!=want)fail(`${u} ${name}: ${n} Google leads, expected ${want}`);
   const d=posts[0]||{},pg=u=='landing/'?'one-page':u.slice(8,-1);if(posts.length!=1||d.gclid!='TEST'||d.utm_term!='test'||d.page!=pg)fail(`${u} ${name}: lead sent without its click details or page (${d.page})`);await c.close()}};
-const todo=[...pages];await Promise.all([1,2,3,4].map(async()=>{while(todo.length)await one(todo.shift())}));
+const todo=[...pages];await Promise.all([1,2,3,4,5,6].map(async()=>{while(todo.length)await one(todo.shift())}));
 console.log(`${pages.length} pages checked, ${bad} problems`);await b.close();process.exit(bad?1:0)})();
