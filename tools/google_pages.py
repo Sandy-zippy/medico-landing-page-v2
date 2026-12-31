@@ -103,6 +103,9 @@ def build(base, slug):
         p = swap(p, STRIP, STRIP + figs)
         p = swap(p, 'id="x3-h" data-lines>Finished Clinics<', f'id="x3-h" data-lines>{title}<')
         p = swap(p, "Real Rooms We Built, For Every Kind Of Care.", "Real Rooms We Built. Swipe For Every Other Kind Of Care.")
+    # Medico serves the Lower Mainland and Vancouver Island only (Sandy, 31 Dec 2026), so Alberta's two associations come off the logo strip.
+    p, n = re.subn(r'<li><img src="img/clients/(?:abvma|alberta-college-of-pharmacy)\.svg"[^>]*></li>', "", p)
+    assert n == 4, f"the page changed: expected 4 Alberta logos, found {n}"
     p = swap(p, PAGE, f"page:'g/{slug}'")
     p = swap(p, THANKS, "THANKS:'../../thank-you.html'")
     return ASSET.sub(r"\1../../\2", p)
@@ -117,6 +120,8 @@ def problems(slug, p):
     if re.search(r"\b(vet|vets|BC|British Columbia|Vancouver|Alberta|renovation|tenant|free|\$0)\b", hero, re.I): bad.append("banned word in the hero")
     if re.search(r"smile ?plus|optima|woodland|axis|mishe", hero, re.I): bad.append("a client's name in the hero: the searcher has not heard of them")
     if slug in KIND and STRIP + f'<figure><img src="../../img/rooms/{KIND[slug]}-1.webp"' not in p: bad.append("the finished work does not open with the searcher's own kind of clinic")
+    if re.search(r"alberta|calgary|edmonton|kelowna|okanagan|kamloops", p, re.I): bad.append("names a place Medico does not serve")
+    if re.search(r"\b100 (clinics|healthcare|projects)", re.sub(r"<(script|style)\b.*?</\1>", "", p, flags=re.S), re.I): bad.append('the count is "100+", never "100"')
     if QUIZ.search(hero): bad.append("quizzes the searcher about their building instead of answering them")
     if re.search(r"(?:^|\s)[a-z]", hero): bad.append("a word without a capital in the hero")
     if ASSET.search(p): bad.append("an asset path was not moved")
