@@ -71,8 +71,9 @@ THANKS = "THANKS:'thank-you.html'"
 CONVERSION = "AW-716871487/0XCcCLGxyIsdEL-u6tUC"
 ASSET = re.compile(r"""(["'(])(img/|vid/|film22/|tags\.js)""")
 
-# Sandy, 1 Jan 2027: these four lines had no proof, or the page itself said "some projects".
-UNPROVEN = re.compile(r"no surprise costs|actually saves money|most owners find|construction while you keep seeing", re.I)
+# Sandy, 1 Jan 2027: the first four lines had no proof; the rest were technically wrong (a clinic needs a building
+# permit, rough-in carries no load, BC's pharmacy college approves a layout rather than visiting to inspect it).
+UNPROVEN = re.compile(r"no surprise costs|actually saves money|most owners find|construction while you keep seeing|development permit|rough-in|(?:layout )?inspected by the college|college inspects", re.I)
 
 def swap(text, old, new):
     assert text.count(old) == 1, f"the page changed: expected exactly one {old[:70]!r}, found {text.count(old)}"
