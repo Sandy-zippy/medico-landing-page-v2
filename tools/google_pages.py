@@ -26,8 +26,8 @@ PAGES = {
    "You Approve Every Change Before Work Moves Forward."),
  "build-a-medical-clinic": ("Build A Medical Clinic", "Ready To Build A Medical Clinic?", "Start With A Floor Plan.",
    "See What Could Change Your Cost And Opening Date, Before You Build."),
- "medical-office-construction": ("Medical Office Construction", "Medical Office Construction", "While You Keep Seeing Patients.",
-   "We Handle The Drawings, The Permits And The Build."),
+ "medical-office-construction": ("Medical Office Construction", "Medical Office Construction.", "We Handle Permits And The Build.",
+   PROOF.format("Finished Clinics")),
  "clinic-design-build": ("Clinic Design Build", "With Clinic Design Build,", "The People Who Draw It Also Build It.",
    "We Price Your Clinic Or Medical Office While We Draw It."),
  "medical-clinic-design": ("Medical Clinic Design", "Medical Clinic Design", "By The People Who Will Build It.",
@@ -71,6 +71,9 @@ THANKS = "THANKS:'thank-you.html'"
 CONVERSION = "AW-716871487/0XCcCLGxyIsdEL-u6tUC"
 ASSET = re.compile(r"""(["'(])(img/|vid/|film22/|tags\.js)""")
 
+# Sandy, 1 Jan 2027: the first four lines had no proof; the rest were technically wrong (a clinic needs a building
+# permit, rough-in carries no load, BC's pharmacy college approves a layout rather than visiting to inspect it).
+UNPROVEN = re.compile(r"no surprise costs|actually saves money|most owners find|construction while you keep seeing|development permit|rough-in|(?:layout )?inspected by the college|college inspects", re.I)
 
 def swap(text, old, new):
     assert text.count(old) == 1, f"the page changed: expected exactly one {old[:70]!r}, found {text.count(old)}"
@@ -122,6 +125,7 @@ def problems(slug, p):
     if slug in KIND and STRIP + f'<figure><img src="../../img/rooms/{KIND[slug]}-1.webp"' not in p: bad.append("the finished work does not open with the searcher's own kind of clinic")
     if re.search(r"alberta|calgary|edmonton|kelowna|okanagan|kamloops", p, re.I): bad.append("names a place Medico does not serve")
     if re.search(r"\b100 (clinics|healthcare|projects)", re.sub(r"<(script|style)\b.*?</\1>", "", p, flags=re.S), re.I): bad.append('the count is "100+", never "100"')
+    for x in UNPROVEN.findall(p): bad.append(f'promises what Medico cannot back up: "{x}"')
     if QUIZ.search(hero): bad.append("quizzes the searcher about their building instead of answering them")
     if re.search(r"(?:^|\s)[a-z]", hero): bad.append("a word without a capital in the hero")
     if ASSET.search(p): bad.append("an asset path was not moved")
