@@ -38,6 +38,9 @@ const run=async(host,[name,qs,email,reply,wantG,wantM,first,age,wantId])=>{const
  if(g.some(x=>x[3].transaction_id!==d.submitted_at))fail(name+': Google id does not match the lead');
  if(m.length!=(live?wantM:0))fail(`${name}: ${m.length} Meta leads`);
  if(m.some(x=>x[4].eventID!==d.event_id))fail(name+': Meta id does not match the backend, it would count twice');
+ const st=seen.filter(x=>x[0]=='m'&&x[2]=='FormStart');
+ if(st.length!=(live&&name!='Google click'?1:0))fail(`${name}: ${st.length} form starts`);
+ if(st.some(x=>x.length>3))fail(name+': form start carried an answer');
  if(live){const am=seen.filter(x=>x[0]=='m'&&x[1]=='init').pop()[3]||{};
   if(wantM&&(am.em!=sha(email)||am.ph!=sha('16045550100')||am.fn!=sha('ann')||am.ln!=sha('bee')))fail(name+': Meta match details wrong');
   if(!wantM&&Object.keys(am).length)fail(name+': sent match details to Meta');

@@ -108,7 +108,7 @@ def build(base, slug):
         p = swap(p, "Real Rooms We Built, For Every Kind Of Care.", "Real Rooms We Built. Swipe For Every Other Kind Of Care.")
     # Medico serves the Lower Mainland and Vancouver Island only (Sandy, 31 Dec 2026), so Alberta's two associations come off the logo strip.
     p, n = re.subn(r'<li><img src="img/clients/(?:abvma|alberta-college-of-pharmacy)\.svg"[^>]*></li>', "", p)
-    assert n == 4, f"the page changed: expected 4 Alberta logos, found {n}"
+    assert n in (0, 4), f"the page changed: expected 4 Alberta logos, or none once the main page drops them, found {n}"
     p = swap(p, PAGE, f"page:'g/{slug}'")
     p = swap(p, THANKS, "THANKS:'../../thank-you.html'")
     return ASSET.sub(r"\1../../\2", p)
