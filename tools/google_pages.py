@@ -51,8 +51,8 @@ ASK = {"medical-clinic-design": "Start My Floor Plan", "dental-office-design": "
 _D = ("dental", "A finished dental treatment room at Smile Plus Dentistry, built by Medico")
 ROOM = {"dental-construction": _D, "dental-clinic-construction": _D, "dental-office-build-out": _D, "dental-office-design": _D,
         "medical-clinic-design": ("medical", "A finished medical exam room built by Medico"),
-        "pharmacy-construction": ("pharmacy", "The finished counter at Optima Pharmacy, built by Medico"),
-        "veterinary-clinic-construction": ("veterinary", "A finished room at Woodland Veterinary Clinic, built by Medico")}
+        "pharmacy-construction": ("pharmacy", "A finished pharmacy counter built by Medico"),
+        "veterinary-clinic-construction": ("veterinary", "A finished veterinary clinic built by Medico")}
 # The ad promises "See Dental Rooms We Built", so the finished work opens with four rooms of the searcher's own kind, then every other kind.
 KIND = {k: "dental" if "dental" in k else "pharmacy" if "pharmacy" in k else "veterinary" if "veterinary" in k else "medical" for k in PAGES if k != "medico-construction"}
 OWN = {"medical": ("Finished Medical Clinics", ["Exam Room", "Exam Room", "Exam Room", "Front Desk"]),
